@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,10 +22,10 @@
 
 <section id="projects">
     <h2>Projects</h2>
-    <div class="card">
-        <h3>Portfolio Website</h3>
-        <p>Built with Java, Spring Boot and Thymeleaf.</p>
-        <a href="https://github.com/hemamsamuel/portfolio">View code</a>
+    <div class="card" th:each="project : ${projects}">
+        <h3 th:text="${project.name}">Project name</h3>
+        <p th:text="${project.description}">Description</p>
+        <a th:href="${project.link}">View code</a>
     </div>
 </section>
 </body>
