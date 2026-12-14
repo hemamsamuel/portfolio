@@ -1,47 +1,82 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hemam's Portfolio</title>
+    <meta name="description" content="Hemam Kassahun - Computer Science student, backend developer and hackathon winner.">
+    <title>Hemam Kassahun | Portfolio</title>
     <link rel="stylesheet" href="/style.css">
+    <script>document.documentElement.className = "js";</script>
+    <script src="/script.js" defer></script>
 </head>
 <body>
-<nav>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-</nav>
-<header>
-    <h1>Hi! Welcome to my portfolio!</h1>
-</header>
-<section id="about">
-    <h2>About</h2>
-    <p>My name is Hemam Kassahun. I am studying Computer Science at DePaul University. </p>
-    <p>Skills: Java, Spring Boot, SQL, HTML/CSS, Git</p>
-</section>
-<section id="experience">
-    <h2>Experience</h2>
-    <div class="card">
-        <h3>Software Engineer Intern, Phillip Capital Inc.</h3>
-        <p>April 2026 - August 2026</p>
-        <p>Improved Margin Calculation Software.</p>
-    </div>
-</section>
-<section id="projects">
-    <h2>Projects</h2>
-    <div class="card" th:each="project : ${projects}">
-        <h3 th:text="${project.name}">Project name</h3>
-        <p th:text="${project.description}">Description</p>
-        <p class="tech" th:text="${project.tech}">Tech</p>
-        <a th:href="${project.link}">View code</a>
-    </div>
-</section>
-<section id="contact">
-    <h2>Contact</h2>
-    <p>Email: hemamkassahun@gmail.com</p>
-    <p><a href="https://www.linkedin.com/in/hemamkassahun">LinkedIn</a> | <a href="https://github.com/hemamsamuel">GitHub</a></p>
-</section>
-</body>
-</html>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<div class="page">
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <header class="hero">
+        <p class="hello"><span class="wave">&#128075;</span> Hey there, I'm</p>
+        <h1 class="name">Hemam Kassahun</h1>
+        <p class="typing">I build <span id="typed"></span><span class="cursor">|</span></p>
+        <div class="buttons">
+            <a class="button" href="/resume.pdf">Resume</a>
+            <a class="button ghost" href="https://github.com/hemamsamuel">GitHub</a>
+            <a class="button ghost" href="https://linkedin.com/in/hemamkassahun">LinkedIn</a>
+        </div>
+    </header>
+
+    <section class="reveal">
+        <div class="stats">
+            <div class="stat">
+                <strong data-target="3.95" data-decimals="2">3.95</strong>
+                <span>GPA at DePaul</span>
+            </div>
+            <div class="stat">
+                <strong data-target="30" data-suffix="+">30+</strong>
+                <span>teams beaten at a Google-sponsored hackathon</span>
+            </div>
+            <div class="stat">
+                <strong data-target="15" data-suffix="%">15%</strong>
+                <span>test coverage built from 0% at my internship</span>
+            </div>
+            <div class="stat">
+                <strong data-target="95" data-suffix="%">95%</strong>
+                <span>instruction coverage on TestPilot</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="reveal">
+        <h2>About</h2>
+        <p>
+            I'm a Computer Science student in DePaul's 4+1 B.S./M.S. program, with minors in
+            Data Science and Economics. I like backend development, automated testing and
+            full-stack web apps, and I do my best work on a team. I've built software with a
+            4-person Spring Boot capstone team, and my hackathon team won first place at a
+            Google-sponsored event.
+        </p>
+    </section>
+
+    <section id="skills" class="reveal">
+        <h2>Skills</h2>
+        <div class="group">
+            <h3>Languages</h3>
+            <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C#</span>
+            <span class="chip">C</span><span class="chip">C++</span><span class="chip">JavaScript</span>
+            <span class="chip">SQL</span><span class="chip">HTML</span><span class="chip">CSS</span>
+        </div>
+        <div class="group">
+            <h3>Frameworks &amp; Tools</h3>
+            <span class="chip">Spring Boot</span><span class="chip">.NET</span><span class="chip">React</span>
+            <span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Git</span>
+            <span class="chip">GitHub Actions</span><span class="chip">REST APIs</span><span class="chip">Postman</span>
