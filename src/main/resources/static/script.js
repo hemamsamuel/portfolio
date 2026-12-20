@@ -1,5 +1,8 @@
 // ---------- Typing effect in the hero ----------
-const words = ["backend systems.", "automated tests.", "Spring Boot apps.", "things that win hackathons."];
+const words = [
+                  "Designer at heart, engineer by training.",
+                  "From Addis Ababa to Chicago."
+              ];
 const typed = document.getElementById("typed");
 let wordIndex = 0;
 let charIndex = 0;
