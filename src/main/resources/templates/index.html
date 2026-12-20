@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,13 +25,18 @@
     </nav>
 
     <header class="hero">
-        <p class="hello"><span class="wave">&#128075;</span> Hey there, I'm</p>
-        <h1 class="name">Hemam Kassahun</h1>
-        <p class="typing">I build <span id="typed"></span><span class="cursor">|</span></p>
-        <div class="buttons">
-            <a class="button" href="/resume.pdf">Resume</a>
-            <a class="button ghost" href="https://github.com/hemamsamuel">GitHub</a>
-            <a class="button ghost" href="https://linkedin.com/in/hemamkassahun">LinkedIn</a>
+        <div class="hero-text">
+            <p class="hello"><span class="wave">&#128075;</span> Hey there, I'm</p>
+            <h1 class="name">Hemam Kassahun</h1>
+            <p class="typing"><span id="typed"></span><span class="cursor">|</span></p>
+            <div class="buttons">
+                <a class="button" href="/resume.pdf">Resume</a>
+                <a class="button ghost" href="https://github.com/hemamsamuel">GitHub</a>
+                <a class="button ghost" href="https://linkedin.com/in/hemamkassahun">LinkedIn</a>
+            </div>
+        </div>
+        <div class="photo">
+            <img src="/me.jpg" alt="Photo of Hemam" onerror="this.parentElement.style.display='none'">
         </div>
     </header>
 
@@ -59,11 +64,14 @@
     <section id="about" class="reveal">
         <h2>About</h2>
         <p>
-            I'm a Computer Science student in DePaul's 4+1 B.S./M.S. program, with minors in
-            Data Science and Economics. I like backend development, automated testing and
-            full-stack web apps, and I do my best work on a team. I've built software with a
-            4-person Spring Boot capstone team, and my hackathon team won first place at a
-            Google-sponsored event.
+            Hi! Welcome to my portfolio. I'm Hemam, a Computer Science student at DePaul University.
+
+            I was born and raised in Addis Ababa, Ethiopia. I like anything creative, and I love coming up with efficient tools to make my daily life easier. I do my best work on a team, and I recently finished my senior capstone with three teammates, building accounting software together.
+
+            This past year I interned as a software engineer at Phillip Capital Inc. at the Chicago Board of Trade. I got to see development from start to finish at a financial services firm, learn how the business runs, and work with stakeholders across teams.
+
+            I'm looking for full-time software roles where I can keep learning and build useful things with a good team.
+
         </p>
     </section>
 
@@ -80,3 +88,76 @@
             <span class="chip">Spring Boot</span><span class="chip">.NET</span><span class="chip">React</span>
             <span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Git</span>
             <span class="chip">GitHub Actions</span><span class="chip">REST APIs</span><span class="chip">Postman</span>
+        </div>
+    </section>
+    <section id="experience" class="reveal">
+        <h2>Experience</h2>
+        <div class="timeline">
+
+            <div class="card">
+                <h3>Software Engineer Intern, Phillip Capital Inc.</h3>
+                <p class="date">April 2026 - July 2026</p>
+                <ul>
+                    <li>Modernized an API used for margin calculations by migrating it from .NET Framework to modern .NET and turning its Windows-only interface into a cross-platform command-line tool.</li>
+                    <li>Verified an API update kept margin results consistent by comparing responses between environments in Postman.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Research Assistant, DePaul University</h3>
+                <p class="date">June 2025 - March 2026</p>
+                <ul>
+                    <li>Built Python test automation and CI/CD pipelines to make testing more reliable.</li>
+                    <li>Developed an LLM-powered tool that generates test scripts automatically.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Also at DePaul</h3>
+                <ul>
+                    <li>Peer Writing Tutor, University Center for Writing-based Learning (2026 - present)</li>
+                    <li>CDM Ambassador (2026 - present)</li>
+                    <li>Housing and Residence Life Office Assistant (2025 - present)</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="reveal">
+        <h2>Projects</h2>
+        <div class="projects">
+            <div class="card" th:each="project : ${projects}">
+                <h3 th:text="${project.name}">Project name</h3>
+                <p th:text="${project.description}">Description</p>
+                <div>
+                    <span class="chip" th:each="t : ${#strings.listSplit(project.tech, ',')}" th:text="${#strings.trim(t)}">Tech</span>
+                </div>
+                <a class="link" th:if="${project.link != ''}" th:href="${project.link}">View code &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal contact">
+        <h2>Contact me</h2>
+        <div class="contact-links">
+            <a class="contact-link" href="mailto:hkassahu@depaul.edu" aria-label="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="contact-link" href="https://linkedin.com/in/hemamkassahun" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="contact-link" href="https://github.com/hemamsamuel" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Built with Java, Spring Boot and Thymeleaf.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
